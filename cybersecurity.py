@@ -235,11 +235,11 @@ else:
 
              # Time-based line chart
             df['timestamp'] = pd.to_datetime(df['timestamp'], format='%b %d %H:%M:%S', errors='coerce')
-            time_series = df.groupby(df['timestamp'].dt.floor('H')).size().reset_index(name='count')
+            time_series = df.groupby(df['timestamp'].dt.floor('h')).size().reset_index(name='count')
             time_series['status'] = 'Total Attempts'
-            success_series = df[df['status'] == 'success'].groupby(df['timestamp'].dt.floor('H')).size().reset_index(name='count')
+            success_series = df[df['status'] == 'success'].groupby(df['timestamp'].dt.floor('h')).size().reset_index(name='count')
             success_series['status'] = 'Success'
-            failure_series = df[df['status'] == 'failed'].groupby(df['timestamp'].dt.floor('H')).size().reset_index(name='count')
+            failure_series = df[df['status'] == 'failed'].groupby(df['timestamp'].dt.floor('h')).size().reset_index(name='count')
             failure_series['status'] = 'Failure'
             combined_series = pd.concat([success_series, failure_series, time_series], ignore_index=True)
             fig_time = px.line(combined_series, x='timestamp', y='count', color='status',
